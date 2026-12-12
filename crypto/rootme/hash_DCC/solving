@@ -1,0 +1,31 @@
+BASE:
+
+https://crackstation.net/
+https://ntlm.pw/
+
+-------------------------------------------------------------------------------------------------------------
+
+john --format=mscach --wordlist=[PATH/rockyou.txt] adminDCC
+
+-------------------------------------------------------------------------------------------------------------
+# in the case of DCC2DCC2, we need to insert from the $DCC2$ standard until the end of the hash. 
+
+john --format=mscach2 --wordlist=[PATH/rockyou.txt] adminDCC2DCC2
+-------------------------------------------------------------------------------------------------------------
+
+-------------------------------------------------------------------------------------------------------------
+# the structure is NameUser : id : hashLM : hashNTLM we use only LM part
+
+john --format=lm --wordlist=[PATH/rockyou.txt] adminLM 
+
+OR
+
+echo "d3bf255c530633b9aad3b435b51404ee" > h
+hashcat --status --hash-type 3000 --attack-mode 0 ./h [PATH/rockyou.txt]
+
+-------------------------------------------------------------------------------------------------------------
+
+# NT 
+
+echo "b4f79698831d92b61f886438e36c0c52" > h
+hashcat --status --hash-type 1000 --attack-mode 0 ./h [PATH/rockyou.txt] --rules OneRuleToRuleThemAll.rule

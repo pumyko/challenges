@@ -1,0 +1,19 @@
+mod 41 and find the modular inverse for the result
+set:
+    1-26 are the alphabet
+    27-36 are the decimal digits
+    37 is an underscore
+flag: picoCTF{...}
+
+modular inverse:
+pow(base, exp, mod)
+ex for 3:
+    condition:
+    3*x (mod 41) = 1
+    
+    pow(3, -1, 41)
+    3^-1 (mod 41) = 14
+
+    check:
+    3 * 14 = 42
+    42 (mod 41) = 1
